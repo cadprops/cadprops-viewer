@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Handoff: What to Send, What to Keep, What to Ask For Back</title>
+<meta name="description" content="A practical supplier handoff checklist covering native and neutral CAD files, revision control, required manufacturing data, and return-package checks.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/supplier-handoff.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>Supplier handoff: what to send, what to keep, what to ask for back</h1>
+<p>A supplier package should let another engineer identify the released geometry, make the part, and prove which revision was used. Send a neutral model for interoperability, keep the native source under your control, and define the return package before work starts.</p>
+
+<h2>Send native and neutral files together</h2>
+<p>Send the native part or assembly file when the supplier uses the same CAD system and version. Native files preserve feature history, parameters, configurations, and assembly constraints. Add a STEP AP242 or AP214 export for systems that cannot read the native format. STEP is useful for geometry checks, while the native file remains the source for design changes.</p>
+<p>Include a PDF drawing when dimensions, datums, surface finish, material, heat treatment, or inspection notes control acceptance. A mesh such as STL can support printing or visual reference, but it does not replace the exact solid model. If the package contains DXF or G-code, label each file with its purpose and machine context.</p>
+
+<h2>Put the release information in the package</h2>
+<p>Use a package name that includes the part number and revision, such as P-1042_REV-C. Add a short manifest with file name, format, revision, export date, units, and checksum. Keep one released copy of every file. Do not overwrite Rev B with a corrected Rev C under the old name.</p>
+<p>State which document controls if the model and drawing disagree. Record the CAD system and version used for export. Include a readme when a model has suppressed features, alternate configurations, reference bodies, or assembly components stored outside the main folder.</p>
+
+<h2>Ask for a defined return package</h2>
+<p>Request the supplier's as-built or as-machined model, inspection report, material certificate, and marked drawing. Ask for the actual revision used in production, not only a screenshot. For a changed part, request a redline or change summary with every altered face, hole, dimension, or manufacturing note identified.</p>
+<p>For CNC work, request the posted G-code only when your agreement permits it, and record the controller, postprocessor, work offset, and tool list. For additive work, request the build orientation, support strategy, and exported mesh settings when those affect the result. Agree on a file format and naming rule before the first shipment.</p>
+
+<h2>Review before approving the handoff</h2>
+<p>Open the returned files and compare bounding dimensions, hole locations, body count, and units against the released package. Check that assembly references resolve and that the model is not an empty shell. A viewer such as CADProps Viewer runs on Windows 10/11 x64, uses OpenCascade 7.9.3, and supports more than 30 formats. It can help with 3D compare and batch CSV export; its free tier covers STEP, IGES, STL, DXF, and G-code, with a Pro annual subscription also available.</p>
+<p>CADProps Viewer also provides 13 B-Rep measurements, sheet metal unfold, and G-code playback.</p>
+<p><a href="https://www.cadprops.com/desktop/">Desktop details</a> | <a href="https://www.cadprops.com/guides/measure-step-file/">STEP measurement guide</a> | <a href="https://www.cadprops.com/privacy/">Privacy</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>

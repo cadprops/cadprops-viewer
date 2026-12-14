@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Printing from STEP: Tessellation Settings for FDM, SLA and SLS</title>
+<meta name="description" content="How chord tolerance, angular tolerance, file size, and feature size affect STEP tessellation for FDM, SLA, and SLS printing workflows.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/tessellation.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>3D printing from STEP: tessellation settings for FDM, SLA and SLS</h1>
+<p>A STEP file stores exact surfaces, but most printers consume a triangle mesh. Tessellation turns the STEP model into that mesh. Set the mesh from the smallest feature and the process resolution, then inspect the exported file before sending it to the slicer.</p>
+
+<h2>Set chord tolerance from the part scale</h2>
+<p>Chord tolerance is the maximum distance between a curved CAD surface and the straight mesh edges that approximate it. A 0.10 mm tolerance is a reasonable starting point for many FDM brackets. Use 0.05 mm when a curved face will be visible or used as a fit surface. A 0.01 mm setting can create a much larger file without improving a printer that cannot reproduce the detail.</p>
+<p>Check the result on the smallest radius, not on a large flat face. A 2 mm radius with a 0.10 mm deviation can show visible faceting. A 100 mm radius may look smooth at the same deviation. Keep the chord value in the export record so a later mesh can be compared with the same setting.</p>
+
+<h2>Use angular tolerance for changing curvature</h2>
+<p>Angular tolerance limits the change in surface normal between adjacent mesh facets. Values near 15 degrees are often sufficient for coarse FDM work. Values near 5 degrees give smoother cylinders and fillets. For SLA parts with visible curved surfaces, 2 to 5 degrees can be appropriate when file size remains manageable.</p>
+<p>Angular tolerance does not repair a coarse chord tolerance. Both limits apply, and the tighter condition creates more triangles. Flat faces should remain flat and share clean edges. Inspect thin walls and small holes after export because aggressive simplification can close or distort them.</p>
+
+<h2>Match the mesh to the process</h2>
+<p>FDM commonly uses 0.4 mm nozzles and layer heights around 0.20 mm. Features below the nozzle width may not print even if the mesh is exact. SLA can resolve smaller details, but the resin, exposure, and orientation set the real limit. SLS can reproduce internal channels without supports, while powder removal and wall thickness still limit what is practical.</p>
+<p>Keep a mesh feature larger than the process limit. Do not use tessellation to preserve a hole that is already too small for the chosen machine. Add a process-specific note for minimum wall, hole, and embossed-text sizes instead of hiding those constraints in an export setting.</p>
+
+<h2>Check the exported file</h2>
+<p>Open the mesh and compare its bounding box with the STEP model. Confirm units because STL has no unit declaration. Look for flipped normals, open edges, duplicate shells, and missing bodies. CADProps Viewer supports more than 30 formats on Windows 10/11 x64 and uses OpenCascade 7.9.3. It includes 3D compare and G-code playback; its free tier covers STEP, IGES, STL, DXF, and G-code, with a Pro annual subscription available.</p>
+<p>It also provides 13 B-Rep measurements, sheet metal unfold, and batch CSV export.</p>
+<p><a href="https://www.cadprops.com/guides/step-vs-stl/">STEP versus STL guide</a> | <a href="https://www.cadprops.com/desktop/">Desktop details</a> | <a href="https://apps.microsoft.com/detail/9nkn2kk3fjfn">Microsoft Store</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>

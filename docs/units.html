@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading STEP Units and Tolerance Without the CAD System</title>
+<meta name="description" content="A practical method for inspecting STEP headers, finding unit mismatches, checking tolerance values, and verifying measurements without the authoring CAD system.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/units.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>Reading STEP units and tolerance without the CAD system</h1>
+<p>You can catch many unit and export problems from a STEP file without opening the original CAD application. Start with the header and file schema, then compare known dimensions with the model bounding box. Treat the displayed unit as a finding to verify, not as a label to assume.</p>
+
+<h2>Inspect the header and schema</h2>
+<p>Search the file for HEADER; and read the FILE_SCHEMA entry. AP203, AP214, and AP242 identify the exchange application protocol. The header may include FILE_NAME, FILE_DESCRIPTION, and exporter information. Units are usually represented in the DATA section by entities such as SI_UNIT, LENGTH_UNIT, CONVERSION_BASED_UNIT, and NAMED_UNIT.</p>
+<p>A millimetre model often contains a conversion-based unit named millimetre or a metre-based SI unit with a scale factor. A parser should resolve the unit entity instead of relying on a file name such as part_mm.step. Save the exporter and schema text with the inspection record.</p>
+
+<h2>Recognize unit mismatch symptoms</h2>
+<p>A 100 mm plate that appears as 100 inches is 25.4 times too large. A model that appears 25.4 times too small has the inverse error. Other symptoms include a hole called out as 6 mm measuring 0.2362 in, a bounding box that is implausible for the part, or a slicer showing a miniature or oversized object after STL export.</p>
+<p>Do not scale the file until you identify the intended unit. Ask for a corrected export when the supplier can regenerate it. If scaling is unavoidable, record the original unit, factor, software used, and new file name.</p>
+
+<h2>Check tolerance and modeling precision</h2>
+<p>STEP geometric tolerances can appear through uncertainty-measure-with-unit entities and related representation contexts. These values describe model precision and are not the same as a drawing tolerance such as plus or minus 0.05 mm. Record the largest relevant uncertainty value and the precision used for comparisons.</p>
+<p>Inspect small gaps, short edges, and nearly coincident faces. A 0.01 mm gap can prevent a shell from becoming a solid even when the drawing calls for a 0.10 mm manufacturing tolerance. Keep modeling tolerance, inspection tolerance, and manufacturing tolerance in separate fields.</p>
+
+<h2>Verify with independent measurements</h2>
+<p>Measure a dimension with a known value, such as a standard hole or overall length. Check at least one linear distance and one diameter. Compare the same face pair in a second viewer or a text parser. CADProps Viewer runs on Windows 10/11 x64, uses OpenCascade 7.9.3, and provides 13 B-Rep measurements, including distance, diameter, volume, and bounding box. Its free tier supports STEP, IGES, STL, DXF, and G-code; a Pro annual subscription is available.</p>
+<p>It supports more than 30 formats, 3D compare, sheet metal unfold, G-code playback, and batch CSV export.</p>
+<p><a href="https://www.cadprops.com/guides/measure-step-file/">Measure a STEP file</a> | <a href="https://www.cadprops.com/desktop/">Desktop details</a> | <a href="https://www.cadprops.com/guides/open-catpart-without-catia/">Open CATPart without CATIA</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>
