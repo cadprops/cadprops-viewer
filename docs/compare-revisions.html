@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing Two CAD Revisions: Overlay, Volume Deviation and Noise</title>
+<meta name="description" content="How to compare two CAD revisions with aligned overlays, signed volume deviation and a measured noise floor instead of relying on visual guesses.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/compare-revisions.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>Comparing Two CAD Revisions: Overlay, Volume Deviation and Noise</h1>
+<p>A revision review should answer what changed, where it changed and whether the change is intentional. Opening two solids in separate windows is a poor test: a 0.2 mm wall shift can be hidden by perspective, while a harmless tessellation difference can look like a rough edge. Start with a controlled pair of files and a documented alignment method.</p>
+
+<h2>Normalize the inputs</h2>
+<p>Record both file names, revisions, units and export dates. Confirm that the parts represent the same coordinate system and that neither is a lightweight visualization export. If one model is in inches and the other is in millimeters, convert before comparing. Check the bounding boxes first; a 1,000 mm span versus a 39.37 in span is equivalent, but a 25.4 factor error is not.</p>
+
+<h2>Align before judging</h2>
+<p>Use stable datums or known mounting faces to align the old and new models. Do not align by an altered boss, hole or outer wall when that feature is the subject of the review. Save the transform or alignment note so another reviewer can reproduce it. If the parts cannot be aligned without a large translation or rotation, stop and resolve the coordinate-system question before interpreting color maps.</p>
+
+<h2>Read overlay results carefully</h2>
+<p>Inspect broad faces, hole axes, edge breaks and interfaces in that order. A red or blue fringe at a sharp edge may be caused by sampling or tessellation rather than a design change. Measure the suspected feature on both B-Reps. For example, a bore that changes from 12.00 mm to 12.20 mm is a 0.20 mm diameter change; a shifted display edge is not enough evidence.</p>
+
+<h2>Use volume and a noise floor</h2>
+<p>Signed volume deviation helps distinguish material added from material removed, but it does not identify location. A value of plus 1,250 mm3 should lead to a region-by-region search, not an automatic approval. First compare an unchanged export or a deliberately duplicated file to estimate the viewer's noise floor. If the unchanged pair shows 8 mm3 of deviation, treat small results near that level as inconclusive and document the threshold used.</p>
+<p>Keep a change log beside the comparison: feature, old value, new value, direction of change and disposition. This is more useful than a single color image when engineering must explain why a revision was accepted, rejected or returned for clarification.</p>
+
+<h2>What CADProps Viewer can contribute</h2>
+<p>CADProps Viewer provides 3D compare with signed volume deviation and a noise floor, runs on Windows 10/11 x64 with OpenCascade 7.9.3, and can batch-export review measurements to CSV; its free tier covers STEP, IGES, STL, DXF and G-code, with a Pro annual subscription available.</p>
+<p><a href="https://www.cadprops.com/desktop/">Desktop version</a> | <a href="https://www.cadprops.com/guides/step-vs-stl/">Guide: STEP vs STL</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>

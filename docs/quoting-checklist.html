@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Quoting Checklist for Incoming CAD Packages</title>
+<meta name="description" content="A practical checklist for reviewing incoming CAD packages before quoting, covering file identity, units, geometry, manufacturing scope and missing information.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/quoting-checklist.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>A Quoting Checklist for Incoming CAD Packages</h1>
+<p>A quote is only as reliable as the package behind it. Before estimating machining, fabrication or inspection work, check that the files describe the same part, revision and manufacturing intent. This is not a design review and it does not replace a contract review; it is a fast gate that exposes missing inputs while there is still time to ask for them.</p>
+
+<h2>Inventory the package</h2>
+<p>List every file and mark its role: native CAD, STEP, STL, DXF, drawing, inspection plan, material note or spreadsheet. Record the revision in the file name and in any title block. Look for duplicate names with different timestamps. A package containing bracket_revC.step and bracket_revB.pdf needs clarification before anyone assumes that the drawing matches the model.</p>
+
+<h2>Check units and scale</h2>
+<p>Read the drawing units, STEP header units and any DXF unit convention. Measure one known feature to test scale. A 100 mm reference that opens as 3.937 in is probably correct after conversion; a 3.937 mm result is not. Check the model bounding box for a quick sanity check, then note whether tolerances are in millimeters, inches or mixed callouts.</p>
+
+<h2>Check manufacturability inputs</h2>
+<p>Identify material, heat treatment, surface finish, coatings, grain direction, weld requirements and inspection expectations. For machined parts, note stock size, critical datums, deep holes, thin walls and internal corners. For sheet metal, check thickness, bend information, flat pattern and bend deduction assumptions. For a laser DXF, confirm whether profiles are closed and whether duplicate or construction geometry is present.</p>
+
+<h2>Separate knowns from allowances</h2>
+<p>Write down what the geometry proves and what the quote must assume. A solid may show a 6 mm hole, but it does not prove the thread, fit class or required inspection method. A surface model may describe shape without proving watertight volume. If a tolerance, finish or material is missing, state the allowance or ask a targeted question. Avoid hiding uncertainty inside a single contingency line.</p>
+<p>Also check the intended quantity and delivery split. One prototype, ten identical parts and three variants can require different programming, setup and inspection effort even when the model files look similar. Record whether supplied tooling, fixtures, raw stock or purchased components are included, excluded or still unknown.</p>
+<p>For assemblies, identify which files are reference-only and which must be manufactured. Check clearances at interfaces and confirm that fasteners, inserts and standard hardware are specified. A quote based on an incomplete assembly can miss a required operation even when every visible solid opens without an error.</p>
+
+<h2>Make the handoff auditable</h2>
+<p>Save a package checklist with file hashes or timestamps, measured reference dimensions, open questions and the revision used for the estimate. CADProps Viewer supports 30+ formats, 13 B-Rep measurements, sheet metal unfold and batch CSV export on Windows 10/11 x64 with OpenCascade 7.9.3; its free tier includes STEP, IGES, STL, DXF and G-code, with a Pro annual subscription available.</p>
+<p><a href="https://www.cadprops.com/desktop/">Desktop version</a> | <a href="https://www.cadprops.com/guides/open-catpart-without-catia/">Guide: opening a CATPart without CATIA</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>

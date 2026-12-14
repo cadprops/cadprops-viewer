@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEP AP242 PMI: Reading GD&amp;T Without the CAD System</title>
+<meta name="description" content="A practical workflow for checking STEP AP242 product manufacturing information, reading GD&amp;T, and separating imported annotations from verified geometry.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/ap242-pmi.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>STEP AP242 PMI: Reading GD&amp;T Without the CAD System</h1>
+<p>AP242 can carry product manufacturing information alongside the solid model. That may include datum definitions, geometric tolerances, surface finish, dimensions and links between an annotation and a face. The useful question during receiving inspection is not whether the STEP file has PMI somewhere inside it, but whether the information is complete enough to guide a repeatable check.</p>
+
+<h2>Start with the transfer record</h2>
+<p>Record the file name, export date, AP242 claim if supplied, units and revision before opening the model. Keep the original untouched. A STEP file that opens successfully can still have missing views, broken presentation links or annotations with no usable association to geometry. Ask for the drawing or MBD package when the annotation set does not identify a datum reference frame or inspection characteristic.</p>
+
+<h2>Read the datum scheme first</h2>
+<p>GD&amp;T has meaning only in relation to its datum structure. Identify primary, secondary and tertiary datums, then note whether each datum is a plane, axis, center plane or feature. For example, a position callout of 0.20 mm relative to A|B|C is not interchangeable with the same tolerance relative to A|C|B. Confirm that the referenced faces exist, are the intended size, and are not merely display graphics.</p>
+
+<h2>Separate annotations from geometry checks</h2>
+<p>Use PMI to find the requirement, then verify the model independently. If a hole is called out as diameter 10.00 mm with a positional tolerance, measure the analytic cylindrical face and confirm its axis direction, diameter and location. Check a datum plane for flatness or size only when the requirement calls for it. Do not treat a text label that says 10.00 as proof that the B-Rep is 10.00 mm. A 0.05 mm mismatch may be a conversion issue, a changed revision or an export error.</p>
+
+<h2>Make the review repeatable</h2>
+<p>Use a short checklist for every package: units, model revision, visible PMI, datum references, critical dimensions, missing views and any ambiguous associations. Save screenshots only as supporting evidence; retain the source STEP and a written result. When several parts share the same inspection plan, export measured values to CSV and record the feature name, nominal, actual and tolerance rather than copying numbers into an email.</p>
+<p>For a disputed callout, preserve the exact selection used for the measurement and note whether the value came from a face, edge or axis. That small detail prevents a later reviewer from measuring a neighboring feature and concluding that the transfer was inconsistent.</p>
+
+<h2>What CADProps Viewer can contribute</h2>
+<p>CADProps Viewer runs on Windows 10/11 x64 with OpenCascade 7.9.3, supports 30+ formats and provides 13 B-Rep measurements for checking the exact faces behind an AP242 annotation; its free tier covers STEP, IGES, STL, DXF and G-code, with a Pro annual subscription also available.</p>
+<p><a href="https://www.cadprops.com/guides/measure-step-file/">Guide: measuring a STEP file</a> | <a href="https://www.cadprops.com/desktop/">Desktop version</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>

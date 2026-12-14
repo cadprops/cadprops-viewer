@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking G-code Before It Reaches the Machine</title>
+<meta name="description" content="A practical preflight checklist for checking G-code coordinates, units, offsets, tool changes and motion before sending a program to a CNC machine.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/gcode-check.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>Checking G-code Before It Reaches the Machine</h1>
+<p>A G-code file can be syntactically valid and still be wrong for the setup on the machine. A safe desk check confirms the controller dialect, coordinate system, units, tool list and expected stock before an operator loads the program. The aim is to find a 25 mm offset mistake on a screen rather than after a cutter enters the workholding.</p>
+
+<h2>Confirm the program identity</h2>
+<p>Record the part number, revision, post processor and intended machine. Check whether the file is for a mill, lathe, router or another kinematic arrangement. Look for the first tool call, spindle direction, coolant commands and any machine-specific macros. A program posted for a control that does not support a macro, subprogram or probing cycle should be stopped before simulation.</p>
+
+<h2>Check units and coordinate systems</h2>
+<p>Find the explicit inch or metric command near the start, then verify that the coordinates agree with the setup sheet. Review G54 through G59 or any extended work offsets, and compare the programmed origin with the drawing. Pay special attention to a safe Z value: a move to Z50.0 is not safe if the work offset places the stock top at Z80.0. Confirm whether tool length and cutter compensation are applied by the control or already included by the post.</p>
+
+<h2>Play back the risky moves</h2>
+<p>Do not inspect only the cutting passes. Step through rapid moves, retracts, tool changes, probing cycles and the first approach to stock. Check that a tool change has enough clearance, that the spindle starts before feed motion, and that an arc is valid for the selected plane. A 3D playback should show stock, tool motion and the final retract. If the path disappears or jumps, treat that as a review failure, not as a cosmetic display issue.</p>
+
+<h2>Use a written release gate</h2>
+<p>Before release, have the reviewer initial the program revision, units, work offset, tool numbers, maximum Z depth, estimated stock envelope and simulation result. Compare the final file hash or timestamp with the file copied to the machine. Keep a known-good sample of the post output so a changed post processor is visible. For a first run, use reduced rapid and feed overrides and stay at the control.</p>
+<p>Check the program end as carefully as the beginning. It should retract to a known safe position, stop the spindle and coolant as appropriate, and end in the expected controller state. Remove test blocks, manual jog notes and stale subprogram calls before the released copy is archived.</p>
+
+<h2>What CADProps Viewer can contribute</h2>
+<p>CADProps Viewer includes G-code playback alongside support for 30+ formats and runs on Windows 10/11 x64; the free tier includes G-code, STEP, IGES, STL and DXF, while the Pro annual subscription adds the paid tier.</p>
+<p><a href="https://www.cadprops.com/desktop/">Desktop version</a> | <a href="https://apps.microsoft.com/detail/9nkn2kk3fjfn">Microsoft Store</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>
