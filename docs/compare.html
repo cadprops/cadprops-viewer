@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing Two CAD Revisions: Signed Volume and the Noise Floor</title>
+<meta name="description" content="How to compare two revisions of a CAD part so that tolerance-level noise is not reported as a design change, using signed volume deviation and a noise floor.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/compare.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>Comparing two CAD revisions</h1>
+<p>Revision comparison answers one question: what changed between the file you quoted and the file you are about to build. A cloud of coloured triangles answers a different question - where the two meshes differ - and it includes tessellation noise.</p>
+
+<h2>Signed volume deviation</h2>
+<p>When two B-Reps are aligned, the difference between them is a set of volumes: material added in revision B and material removed. Reporting the signed volume of each gives a number that can be checked against the change order, and it does not depend on display settings.</p>
+
+<h2>The noise floor</h2>
+<p>Below a certain magnitude, differences come from rounding in the export, from tolerance in the modelling, or from the alignment itself. Setting a noise floor - for example 0.05 mm of wall movement or 1 cubic millimetre of volume - keeps the report readable and prevents a tolerance-level shift from being escalated as a design change.</p>
+
+<h2>Alignment first</h2>
+<p>Compare in the part coordinate system when both files come from the same source. Use a datum-based alignment when the two files were exported by different systems, and record which method was used, because the alignment affects every reported deviation.</p>
+
+<h2>What to record</h2>
+<ul>
+<li>Revision identifiers and file hashes.</li>
+<li>Alignment method.</li>
+<li>Signed volume added and removed.</li>
+<li>Noise floor and the resulting list of significant changes.</li>
+</ul>
+<p>CADProps Viewer provides 3D compare with signed volume deviation and a configurable noise floor, alongside measurement and export. <a href="https://www.cadprops.com/desktop/">Desktop version</a> | <a href="https://www.cadprops.com/guides/measure-step-file/">Measurement guide</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring Exact Geometry Instead of Triangles</title>
+<meta name="description" content="Why B-Rep measurement and mesh measurement disagree in CAD viewers, and how to check which one a tool is using before you quote from its numbers.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/measurement.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>Measuring exact geometry instead of triangles</h1>
+<p>A STEP file contains a B-Rep: analytic surfaces and curves with exact parameters. The same file is tessellated for display, and the triangle count depends on viewer settings rather than on the part. A measurement that reads the display mesh therefore returns the distance between facets, not the design value.</p>
+
+<h2>A worked example</h2>
+<p>A nominal 6.000 mm hole drawn with an inscribed 16-gon measures about 5.95 mm across the flats. The error shrinks as the tessellation gets finer, but it never disappears, and it changes when the viewer changes its display quality.</p>
+
+<h2>Four checks</h2>
+<ol>
+<li>Does the tool say which geometry it measured? Exact diameters should be reported as analytic values.</li>
+<li>Does changing the display quality change the number? A B-Rep value is stable.</li>
+<li>Can it return volume, surface area, wall thickness and mass properties? Those require exact surfaces.</li>
+<li>Can it export the values, for example to CSV, so a review of forty parts does not become manual transcription?</li>
+</ol>
+
+<h2>What CADProps Viewer reports</h2>
+<p>Measurement queries go to the OpenCascade 7.9.3 kernel. The viewer exposes 13 B-Rep quantities, including distance, angle, radius, diameter, volume, surface area, bounding box, wall thickness and mass properties, and it can batch-export them for many files into a single CSV.</p>
+<p><a href="https://www.cadprops.com/desktop/">Desktop version</a> | <a href="https://www.cadprops.com/guides/measure-step-file/">Guide: measuring a STEP file</a> | <a href="https://apps.microsoft.com/detail/9nkn2kk3fjfn">Microsoft Store</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>

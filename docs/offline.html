@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline CAD Review for NDA Work</title>
+<meta name="description" content="Why uploading customer CAD files to a web converter can breach an NDA, and what an offline review workflow needs: local kernel, exact measurement, controlled export and retention rules.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/offline.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>Offline CAD review for NDA work</h1>
+<p>A web converter asks you to upload a customer file to a server you do not control. Under many NDAs that is a disclosure that has to be reported, and it is rarely covered by the customer's security questionnaire.</p>
+
+<h2>What an offline workflow needs</h2>
+<ol>
+<li>A local executable that opens the file without a network round trip.</li>
+<li>An exact-geometry kernel, so review notes are defensible.</li>
+<li>Export to STEP or IGES when a supplier needs a neutral copy.</li>
+<li>A record of what was measured, ideally as CSV.</li>
+</ol>
+
+<h2>Handling procedure</h2>
+<ul>
+<li>Keep files on the review workstation until the NDA scope is confirmed.</li>
+<li>Record the file hash and revision before opening.</li>
+<li>Save measurement exports with the review notes.</li>
+<li>Delete local copies according to the retention clause.</li>
+</ul>
+
+<h2>When a converter is acceptable</h2>
+<p>If the customer has approved a specific tool in writing, and the file is not export-controlled, a converter may be fine. The decision should be documented rather than assumed.</p>
+
+<p>CADProps Viewer runs fully offline on Windows 10 and 11, with no licence server and no upload step. <a href="https://www.cadprops.com/desktop/">Desktop version</a> | <a href="https://www.cadprops.com/privacy/">Privacy policy</a> | <a href="https://www.cadprops.com/guides/open-catpart-without-catia/">Opening CATPart without CATIA</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>
