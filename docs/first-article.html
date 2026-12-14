@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Article Inspection from a STEP File: What to Measure, What to Record</title>
+<meta name="description" content="A practical first article inspection workflow for a STEP file, including datum choices, measurements, tolerances and records that another engineer can audit.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/first-article.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>First article inspection from a STEP file: what to measure, what to record</h1>
+<p>A first article inspection is not just a list of dimensions copied from a drawing. It is a traceable check that the manufactured part can be identified, located, measured and compared with the design intent. A STEP file can supply useful nominal geometry, but it does not replace the drawing, specification or approved revision. Start by recording the file name, revision, source system if known, import date and the units shown by the model.</p>
+
+<h2>Choose datums before taking numbers</h2>
+<p>Use the drawing datum scheme when one exists. For a simple plate, that may mean the broad bottom face is datum A, a long side is datum B and an end is datum C. Align the model to those references before measuring hole locations or edge distances. If the STEP file has no drawing, write down the working references you selected. A point-to-point distance taken in an arbitrary global orientation is difficult to reproduce and may not describe how the part is inspected on a fixture.</p>
+
+<h2>Build a useful measurement set</h2>
+<p>Measure features that control fit, function and identification first. Record overall length, width and thickness, then hole diameters, center-to-center spacing, counterbore depth, slot width, key radii and any sealing or bearing surfaces. For a four-hole pattern, record the two orthogonal pitch distances and the diagonal or positional relationship only if the requirement calls for it. Include a local wall thickness where machining or forming could create a weak section. Do not imply a tolerance by reporting extra decimal places: a value of 24.137 mm is not automatically more accurate than 24.14 mm.</p>
+
+<h2>Record conditions with every result</h2>
+<p>A defensible record includes nominal value, observed value, tolerance or acceptance rule, result, and the method used. Add the selected faces or edges, probe or instrument identification, temperature when relevant, and operator or date. Keep units consistent. If a nominal hole is 10.000 mm with a plus-or-minus 0.050 mm requirement, an observed 10.032 mm is within that stated band; a result of 10.061 mm is not. The calculation is simple, but the reference and unit trail are what prevent later arguments.</p>
+
+<h2>Use the model as a check, not as authority</h2>
+<p>Compare the inspection model with the released drawing and manufacturing revision. Look for missing fillets, suppressed holes, imported healing changes and a unit scale that is off by 25.4. A visual match is not proof of equal geometry. Exact measurements should come from the model's analytic surfaces where possible, while the physical inspection still depends on calibrated equipment and the approved procedure.</p>
+
+<h2>Where CADProps Viewer fits</h2>
+<p>CADProps Viewer runs on Windows 10/11 x64 with OpenCascade 7.9.3, and can inspect 30+ formats with 13 B-Rep measurements and batch CSV export. Its free tier covers STEP, IGES, STL, DXF and G-code; Pro is an annual subscription.</p>
+<p><a href="https://www.cadprops.com/guides/measure-step-file/">Guide: measuring a STEP file</a> | <a href="https://www.cadprops.com/desktop/">Desktop version</a> | <a href="https://apps.microsoft.com/detail/9nkn2kk3fjfn">Microsoft Store</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>

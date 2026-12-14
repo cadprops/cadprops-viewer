@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DXF for Laser and Plasma Cutting: Layers, Kerf and the Mistakes That Cost Sheet</title>
+<meta name="description" content="Practical DXF preparation for laser and plasma cutting, covering layers, closed profiles, kerf allowances, units and checks before sending a sheet job.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/laser-dxf.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>DXF for laser and plasma cutting: layers, kerf and the mistakes that cost sheet</h1>
+<p>A DXF can look correct on screen and still produce the wrong cut. The usual failures are not exotic: a drawing is in inches but read as millimeters, construction geometry is interpreted as a toolpath, an open contour is treated as scrap, or duplicate lines cause a controller to cut one edge twice. Before sending a file, inspect its geometry as manufacturing data rather than as a picture.</p>
+
+<h2>Separate cut, mark and reference geometry</h2>
+<p>Use a small, documented layer scheme. Put through-cut profiles on one layer, engraving or marking on another, and notes or construction lines on a layer that the cutting workflow can disable. Avoid relying only on color because many CAM systems map layers differently. A 100 mm square should have four intended edges, not a second coincident square hidden in a reference layer. If a center mark is needed, make its operation explicit instead of leaving a crosshair on the cut layer.</p>
+
+<h2>Check profiles and duplicate entities</h2>
+<p>Outer contours should be closed, planar and free of tiny gaps. A 0.01 mm break may be invisible at normal zoom but can prevent a profile from nesting or force a manual repair. Look for zero-length lines, overlapping arcs, splines with unexpected control points and entities that extend beyond the boundary. A common sheet mistake is drawing both sides of a narrow slot as separate cuts and also leaving a rectangle around the slot. The machine then receives more geometry than the part requires.</p>
+
+<h2>Know what kerf can and cannot fix</h2>
+<p>Kerf is the material removed by the process. Its size changes with material grade, thickness, gas, power, speed, nozzle condition and the machine's compensation method. Do not make a universal 0.20 mm offset and assume it applies to every job. Decide whether the CAM system offsets the toolpath or whether the DXF itself is already compensated. Keep the design nominal unless the shop has explicitly requested compensated geometry. For a 20.00 mm finished outside width, confirm whether 20.00 mm is the design size or the pre-compensation size.</p>
+
+<h2>Verify units, scale and sheet intent</h2>
+<p>DXF unit metadata is not reliable enough to skip a dimensional check. Measure a known feature, such as a 50 mm mounting pitch, after import. A 25.4 scale error turns 50 mm into 1270 mm, which is obvious only after the sheet is consumed. Confirm material thickness, grain direction, bend allowance notes, minimum hole diameter and the quantity of parts. For plasma work, ask about the minimum web and hole-to-edge distance rather than assuming a laser rule applies.</p>
+
+<h2>Make a final visual and numeric pass</h2>
+<p>Turn layers on and off, inspect the smallest details, and export a simple list of critical dimensions. Check that the part count and nesting orientation match the job traveler. CADProps Viewer supports DXF inspection, 30+ formats, sheet metal unfold, G-code playback and batch CSV export. It runs on Windows 10/11 x64 with OpenCascade 7.9.3; its free tier covers DXF and other listed formats, while Pro is an annual subscription.</p>
+<p><a href="https://www.cadprops.com/desktop/">Desktop version</a> | <a href="https://apps.microsoft.com/detail/9nkn2kk3fjfn">Microsoft Store</a> | <a href="https://www.cadprops.com/guides/step-vs-stl/">Guide: STEP vs STL</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>

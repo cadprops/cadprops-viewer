@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading an Assembly Tree: Instances, Mates and Missing Parts</title>
+<meta name="description" content="How to inspect a CAD assembly tree, distinguish instances from unique parts, understand mates, and find missing or suppressed components in an imported model.">
+<link rel="canonical" href="https://cadprops.github.io/cadprops-viewer/assembly-structure.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}a{color:#0a6cff}</style>
+</head>
+<body>
+<p><a href="index.html">Home</a></p>
+<h1>Reading an assembly tree: instances, mates and missing parts</h1>
+<p>An assembly tree is a map of relationships, not merely a list of visible solids. It can contain subassemblies, repeated instances, suppressed components, reference geometry and constraints. When an imported assembly looks incomplete, the first task is to establish whether parts are absent from the source, hidden by state, or present but not loaded. A disciplined tree review is faster than orbiting the model and guessing.</p>
+
+<h2>Start at the root and count levels</h2>
+<p>Expand the root one level at a time. Record the top-level product name, then each subassembly and its child components. A gearbox may contain a housing subassembly, a shaft assembly and eight repeated fasteners. The tree should show whether those fasteners are eight instances of one part or eight independent files. That distinction matters for replacement, mass totals and revision control. Do not flatten the tree until you have captured the original hierarchy.</p>
+
+<h2>Distinguish instances from unique parts</h2>
+<p>Repeated geometry is usually an instance: one definition placed at several transforms. Check the component name, source path and transform for each occurrence. Four identical bolts at different positions should not be counted as four unique designs. Conversely, two similar brackets may share a name while differing in hole spacing or thickness. Compare bounding dimensions and identifiers rather than relying on color. A parts list should include quantity, source identifier and revision when those fields are available.</p>
+
+<h2>Read mates as design intent</h2>
+<p>Mates or constraints explain why a component is located where it is. A coincident face may establish contact, a concentric relation may align a shaft and bore, and a distance constraint may leave controlled travel. Imported files often preserve some placement but not every editable constraint. If a subassembly is rigid, a missing mate may not change its current pose, yet it can still matter when someone edits or rebuilds the design. Record whether the relationship is present, inferred from placement, or unavailable.</p>
+
+<h2>Find hidden, suppressed and missing components</h2>
+<p>Compare the tree count with the visible body count. Toggle visibility for hidden items and inspect suppressed states before declaring a part missing. A component can also fail to load because its external path is broken, its file is excluded, or the import translator skipped unsupported content. Look for a placeholder, empty node or warning marker. If a mounting face has four holes but only three fasteners appear, check instance states and source references before changing the geometry.</p>
+
+<h2>Use a repeatable review record</h2>
+<p>For each assembly, record root name, tree depth, unique component count, instance quantities, unresolved references and the date of inspection. Capture a view with the tree expanded at the point where a question occurs. CADProps Viewer supports 30+ formats, 3D compare and batch CSV export, and runs on Windows 10/11 x64 with OpenCascade 7.9.3. The free tier covers STEP, IGES, STL, DXF and G-code; Pro is an annual subscription.</p>
+<p><a href="https://www.cadprops.com/desktop/">Desktop version</a> | <a href="https://www.cadprops.com/guides/open-catpart-without-catia/">Guide: open a CATPart without CATIA</a> | <a href="https://apps.microsoft.com/detail/9nkn2kk3fjfn">Microsoft Store</a></p>
+<p><a href="index.html">Back to notes</a></p>
+</body>
+</html>
